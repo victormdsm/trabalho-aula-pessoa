@@ -1,8 +1,6 @@
-package com.aula.pessoa;
+package com.aula.pessoa.controller;
 
-import com.aula.pessoa.controller.PessoaController;
 import com.aula.pessoa.entities.Pessoa;
-import com.aula.pessoa.repository.PessoaRepository;
 import com.aula.pessoa.service.PessoaService;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;

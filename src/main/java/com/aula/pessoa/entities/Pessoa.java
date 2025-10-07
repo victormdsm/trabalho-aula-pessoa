@@ -13,6 +13,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.validator.constraints.br.CPF;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 @Entity
@@ -32,7 +33,7 @@ public class Pessoa {
 
     @Column(nullable = false)
     @PastOrPresent(message = "A data de nascimento deve ser menor ou igual a data atual")
-    private Date dataNascimento;
+    private LocalDate dataNascimento;
 
     @Column(nullable = false, unique = true)
     @CPF(message = " O cpf deve estar em um formato valido ")

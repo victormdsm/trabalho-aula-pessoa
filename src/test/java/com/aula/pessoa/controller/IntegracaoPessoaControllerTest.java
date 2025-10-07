@@ -76,4 +76,23 @@ public class IntegracaoPessoaControllerTest {
 
     }
 
+    @Test
+    public void salvarPessoaRetornaConflict() {
+        Pessoa pessoa = new Pessoa();
+        pessoa.setNome("Victor");
+        pessoa.setCpf("659.810.090-98");
+        pessoa.setEmail("victor@email.com");
+        pessoa.setDataNascimento(LocalDate.of(1980, 1, 1));
+
+        ResponseEntity<Pessoa> response = restTemplate.postForEntity("/api/pessoas", pessoa, Pessoa.class);
+
+        Assertions.assertEquals(HttpStatus.CONFLICT, response.getStatusCode());
+        Assertions.assertNotNull(response.getBody());
+    }
+
+    @Test
+    public void procurarIdNaoExistente() {
+        ResponseEntity<Pessoa> response = restTemplate.getForEntity("/api/pessoas/{id}", Pessoa.class, 1000);
+        Assertions.assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+    }
 }

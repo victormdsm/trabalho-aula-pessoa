@@ -1,5 +1,6 @@
 package com.aula.pessoa.controller;
 
+import com.aula.pessoa.config.exceptions.EntityNotFoundException;
 import com.aula.pessoa.entities.Pessoa;
 import com.aula.pessoa.service.PessoaService;
 import org.junit.jupiter.api.Assertions;
@@ -48,5 +49,12 @@ public class PessoaControllerTest {
         Assertions.assertEquals(result.getBody().get(0).getNome(), pessoa.getNome());
         Assertions.assertEquals(result.getStatusCode(), HttpStatus.OK);
 
+    }
+
+    @Test
+    void FindByIdDeUmUsuarioQueNaoExiste() {
+        Mockito.when(service.findById(1L)).thenThrow(new EntityNotFoundException("Pessoa nao encontrada"));
+
+        Assertions.assertThrows(EntityNotFoundException.class, () -> controller.findById(1L));
     }
 }

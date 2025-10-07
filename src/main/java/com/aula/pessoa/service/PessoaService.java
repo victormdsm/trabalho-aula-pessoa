@@ -18,6 +18,7 @@ public class PessoaService {
 
 
     public Pessoa findById(Long id) {
+
         return repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Usuario nao encontrado"));
     }
 
